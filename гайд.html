@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ліза — 13 Форматів Контенту 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #7B1C1C;
+    --milk: #F7F3ED;
+    --milk-deep: #EDE8DF;
+    --milk-card: #F0EBE2;
+    --milk-border: #DDD8CE;
+    --black: #1A1410;
+    --text-main: #2C2420;
+    --text-body: #5A5048;
+    --text-muted: #9A9088;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--milk);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 40px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(123,28,28,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--crimson);
+    font-size: 0.72em;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.8vw, 28px);
+    font-style: italic;
+    color: #C8C0B4;
+    margin-top: 28px;
+    max-width: 620px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--crimson), transparent);
+    margin: 48px auto 0;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+
+  /* ─── INTRO ─── */
+  .intro {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .intro-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 24px;
+  }
+
+  .intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--black);
+  }
+
+  .intro-title strong {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--crimson);
+  }
+
+  .intro-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-body);
+  }
+
+  .intro-body p + p { margin-top: 16px; }
+
+  .intro-callout {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-left: 2px solid var(--crimson);
+    background: var(--milk-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* ─── DIVIDERS ─── */
+  .divider {
+    width: 100%;
+    max-width: 1100px;
+    height: 1px;
+    background: linear-gradient(to right, var(--crimson), transparent);
+    margin: 0 auto;
+  }
+  .divider-full { width: 100%; height: 1px; background: var(--milk-border); }
+
+  /* ─── MANIFESTO ─── */
+  .manifesto {
+    padding: 90px 40px;
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .manifesto-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 42px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.45;
+  }
+
+  .manifesto-quote span { color: var(--crimson); font-weight: 600; }
+
+  .manifesto-note {
+    margin-top: 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ─── FORMATS HEADER ─── */
+  .formats-header {
+    padding: 80px 40px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    border-top: 1px solid var(--milk-border);
+  }
+
+  .formats-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: var(--milk-border);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .formats-title-block h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 6vw, 72px);
+    color: var(--black);
+    letter-spacing: 2px;
+  }
+
+  .formats-title-block p {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ─── FORMAT CARDS ─── */
+  .formats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  .format-card {
+    border-top: 1px solid var(--milk-border);
+    padding: 56px 0;
+    display: grid;
+    grid-template-columns: 80px 1fr 380px;
+    gap: 48px;
+    align-items: start;
+    transition: border-color 0.3s;
+  }
+
+  .format-card:hover { border-top-color: var(--crimson); }
+
+  .format-index {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--milk-border);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .format-card:hover .format-index { color: var(--crimson); }
+
+  .format-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .format-function {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    border: 1px solid var(--crimson);
+    padding: 5px 14px;
+    margin-bottom: 20px;
+  }
+
+  .format-desc {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-body);
+    max-width: 480px;
+  }
+
+  .format-examples { margin-top: 20px; }
+
+  .format-examples h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .example-item {
+    font-size: 13px;
+    color: var(--text-body);
+    padding: 8px 0 8px 16px;
+    border-bottom: 1px solid var(--milk-deep);
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .example-item::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--crimson);
+  }
+
+  /* ─── VIDEO SIDE ─── */
+  .video-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .video-thumb {
+    background: var(--milk-card);
+    border: 1px solid var(--milk-border);
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .video-thumb:hover {
+    border-color: var(--crimson);
+    transform: translateX(4px);
+  }
+
+  .video-thumb-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .play-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .video-thumb:hover .play-icon { background: var(--black); transform: scale(1.1); }
+
+  .play-icon svg { width: 14px; height: 14px; fill: white; margin-left: 2px; }
+
+  .video-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; line-height: 1.4; }
+
+  .video-label strong {
+    display: block;
+    color: var(--text-main);
+    font-weight: 500;
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+
+  .video-platform {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border: 1px solid var(--milk-border);
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .lore-tip {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--crimson);
+    padding: 12px 16px;
+    border: 1px solid rgba(123,28,28,0.2);
+    background: rgba(123,28,28,0.04);
+    line-height: 1.6;
+  }
+
+  /* ─── QUOTE ─── */
+  .quote-block {
+    background: var(--crimson);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .quote-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3.5vw, 36px);
+    font-style: italic;
+    color: var(--white);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 24px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-style: normal;
+  }
+
+  /* ─── CASE STUDY ─── */
+  .case-study {
+    max-width: 1100px;
+    margin: 100px auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .case-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 24px;
+  }
+
+  .case-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .case-text { font-size: 14px; line-height: 1.9; color: var(--text-body); }
+
+  .stat-block {
+    background: var(--milk-deep);
+    border: 1px solid var(--milk-border);
+    border-left: 3px solid var(--crimson);
+    padding: 40px;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--black);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    display: block;
+  }
+
+  .stat-desc {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+    border-top: 1px solid var(--milk-border);
+    padding-top: 20px;
+  }
+
+  /* ─── PLAN ─── */
+  .plan-section { background: var(--milk-deep); padding: 100px 40px; }
+  .plan-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 20px;
+  }
+
+  .plan-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 88px);
+    color: var(--black);
+    letter-spacing: 2px;
+    line-height: 0.9;
+    margin-bottom: 60px;
+  }
+
+  .plan-header h2 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--crimson);
+    font-size: 0.7em;
+    display: block;
+  }
+
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .week-card {
+    background: var(--milk);
+    padding: 40px 28px;
+    border-top: 2px solid var(--milk-border);
+    transition: border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .week-card::before {
+    content: attr(data-week);
+    position: absolute;
+    top: -12px; right: -8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: var(--milk-deep);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .week-card:hover { border-color: var(--crimson); }
+
+  .week-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 14px;
+  }
+
+  .week-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--black);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .week-tasks { list-style: none; }
+
+  .week-tasks li {
+    font-size: 13px;
+    color: var(--text-body);
+    padding: 10px 0 10px 16px;
+    border-bottom: 1px solid var(--milk-deep);
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .week-tasks li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 18px;
+    width: 6px; height: 1px;
+    background: var(--crimson);
+  }
+
+  /* ─── FINAL ─── */
+  .final-cta {
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(123,28,28,0.15) 0%, transparent 70%);
+  }
+
+  .final-cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 100px);
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    position: relative;
+  }
+
+  .final-cta-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--crimson);
+    display: block;
+    font-size: 0.65em;
+  }
+
+  .final-cta-sub {
+    margin-top: 32px;
+    font-size: 13px;
+    color: #666;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .final-warning {
+    max-width: 700px;
+    margin: 60px auto 0;
+    padding: 40px;
+    border: 1px solid #2A2A2A;
+    text-align: left;
+    position: relative;
+  }
+
+  .final-warning p { font-size: 14px; line-height: 1.9; color: #888; }
+  .final-warning strong { color: var(--white); font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer { background: var(--black); border-top: 1px solid #222; padding: 40px; }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-style: italic;
+    color: var(--white);
+  }
+
+  footer .meta { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #555; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .intro, .case-study { grid-template-columns: 1fr; gap: 40px; }
+    .format-card { grid-template-columns: 60px 1fr; }
+    .video-side { display: none; }
+    .weeks-grid { grid-template-columns: 1fr 1fr; }
+    .expert-section { grid-template-columns: 1fr; }
+    .expert-photo-col { max-width: 340px; }
+    .expert-photo-wrap { position: static; }
+    .case-cta-inner { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 600px) {
+    .weeks-grid { grid-template-columns: 1fr; }
+    .hero, .formats-grid, .plan-section, .final-cta { padding-left: 24px; padding-right: 24px; }
+    .intro { padding: 60px 24px; }
+  }
+  /* ─── EXPERT SECTION ─── */
+  .expert-section {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px 80px;
+    align-items: start;
+    gap: 60px;
+  }
+
+  .expert-photo-col { position: relative; }
+
+  .expert-photo-wrap {
+    position: sticky;
+    top: 40px;
+  }
+
+  .expert-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    filter: grayscale(100%);
+  }
+
+  .expert-photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    background: var(--black);
+    padding: 16px 20px;
+    display: flex;
+    gap: 16px;
+  }
+
+  .expert-photo-label span {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .expert-photo-label span:first-child { color: var(--crimson); }
+
+  .expert-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  /* Crimson block */
+  .expert-block {
+    padding: 36px 32px;
+  }
+
+  .expert-block--crimson {
+    background: var(--crimson);
+  }
+
+  .eb-titles { margin-bottom: 24px; }
+
+  .eb-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1.15;
+  }
+
+  .eb-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+    margin: 20px 0;
+  }
+
+  .eb-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .eb-key {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+
+  .eb-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+  }
+
+  .eb-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .eb-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Navy block */
+  .expert-block--navy {
+    background: #1B2A6B;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .eb-collab-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .eb-collab-list {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.5;
+    margin-top: -16px;
+  }
+
+  .eb-program-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .eb-program-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+    margin-top: -16px;
+  }
+
+  .intro-callout {
+    padding: 20px 24px;
+    border-left: 2px solid var(--crimson);
+    background: var(--milk-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* ─── CASE CTA ─── */
+  .case-cta {
+    background: var(--black);
+    padding: 80px 40px;
+  }
+
+  .case-cta-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .case-cta-eyebrow {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 20px;
+  }
+
+  .case-cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 3.5vw, 44px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .case-cta-title em {
+    font-style: italic;
+    color: var(--crimson);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .case-cta-text {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #888;
+    margin-bottom: 32px;
+  }
+
+  .case-cta-btn {
+    display: inline-block;
+    background: var(--crimson);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .case-cta-btn:hover {
+    background: #9B2C2C;
+    transform: translateY(-2px);
+  }
+
+  /* ─── FINAL CTA — CONSULTATION ─── */
+  .final-cta {
+    background: var(--crimson);
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(0,0,0,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .final-cta-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .final-cta-eyebrow {
+    font-size: 9px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 24px;
+  }
+
+  .final-cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 100px);
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: 2px;
+  }
+
+  .final-cta-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.55em;
+    color: rgba(255,255,255,0.65);
+    display: block;
+    margin-top: 12px;
+    letter-spacing: 0;
+  }
+
+  .final-cta-body {
+    margin-top: 36px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.75);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .final-cta-perks {
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+    text-align: left;
+  }
+
+  .perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .perk-icon {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .perk-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .final-cta-btn {
+    display: inline-block;
+    background: var(--white);
+    color: var(--crimson);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 22px 52px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, color 0.3s;
+    margin-top: 8px;
+  }
+
+  .final-cta-btn:hover {
+    background: var(--black);
+    color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  .final-cta-note {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-badge">LID MAGNIT · CONTENT GUIDE · 2026</div>
+  <div class="hero-eyebrow">Ліза — відеограф та фотограф</div>
+  <h1 class="hero-title">20<em>Форматів</em></h1>
+  <p class="hero-subtitle">які будують твою впізнаваність і системно приводять клієнтів — навіть якщо в тебе зараз невелика аудиторія</p>
+  <div class="hero-line"></div>
+</section>
+
+<!-- ─── INTRO ─── -->
+<section class="intro reveal">
+  <div>
+    <div class="intro-label">Про автора</div>
+    <h2 class="intro-title">Привіт,<br>я — <strong>Ліза</strong></h2>
+    <p style="margin-top:20px; font-size:13px; line-height:1.7; color:var(--text-muted); letter-spacing:1px;">
+      ВІДЕОГРАФ.<br>ФОТОГРАФ.<br>ІНФЛЮЕНСЕР.
+    </p>
+  </div>
+  <div class="intro-body">
+    <p><strong style="color:var(--black)">Досвід: 8 років.</strong> Тисячі годин зйомок, сотні годин у студіях, десятки навчань і недоспані ночі, коли я шліфувала монтаж і свої навички — досвід, зібраний по крупинках, який привів мене до точки, де я є зараз.</p>
+    <p style="margin-top:16px;">У моєму портфоліо — зйомки для <strong style="color:var(--black)">Prada, Dior, Tom Ford, Porsche, Maybelline New York, Syoss, NYX, Minimal, Usual, Bagllet, Lancôme</strong> та інших.</p>
+    <p style="margin-top:16px;">Авторка програми <strong style="color:var(--black)">"explore create amaze"</strong> — яку пройшло більше 200 контент-кріаторів.</p>
+    <div class="intro-callout">Ніхто просто не показав конкретні формати, які реально працюють. Ось цю прогалину я і закриваю у цьому гайді.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── MANIFESTO ─── -->
+<section class="manifesto reveal">
+  <div class="manifesto-quote">
+    Формат контенту — це <span>інструмент із конкретною функцією.</span><br>
+    Один будує довіру. Інший знімає заперечення.<br>Третій прогріває і веде до покупки.
+  </div>
+  <p class="manifesto-note">Коли знаєш який формат і навіщо — блог стає системою, а не лотереєю</p>
+</section>
+
+<div class="divider-full"></div>
+
+<!-- ─── FORMATS HEADER ─── -->
+<div class="formats-header reveal">
+  <div class="formats-number">20</div>
+  <div class="formats-title-block">
+    <h2>ФОРМАТІВ<br>КОНТЕНТУ</h2>
+    <p>Перевірені на практиці · 2026</p>
+  </div>
+</div>
+
+<!-- ─── FORMATS GRID ─── -->
+<div class="formats-grid">
+
+  <!-- 01 -->
+  <div class="format-card reveal">
+    <div class="format-index">01</div>
+    <div class="format-content">
+      <div class="format-function">Особистий зв'язок</div>
+      <h3>Розмовні відео</h3>
+      <p class="format-desc">На другий план відходять відео з великою кількістю монтажу. Замість них — дві категорії розмовних, які будуть «залітати»: тема, яка всім відгукується, та провокаційна тема, про яку більшості страшно говорити вголос.</p>
+      <div class="format-examples">
+        <h4>Ідеї для тебе</h4>
+        <div class="example-item">«Чому я більше не беру клієнтів за будь-яку ціну»</div>
+        <div class="example-item">«Що я нікому не кажу про реальність роботи фотографа»</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DRXU_qOjPW7/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Розмовне відео — приклад 1</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/reel/DTVT1tciMWk/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Розмовне відео — приклад 2</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="format-card reveal">
+    <div class="format-index">02</div>
+    <div class="format-content">
+      <div class="format-function">Довіра як до фахівця</div>
+      <h3>Розпаковки / покупки</h3>
+      <p class="format-desc">Один з найпростіших форматів для старту — і він чудово зайде, якщо ти щойно купила нову техніку, об'єктив, рефлектор або навіть косметику для зйомок.</p>
+      <div class="format-examples">
+        <h4>Варіанти</h4>
+        <div class="example-item">Розпаковка косметики, одягу, техніки</div>
+        <div class="example-item">Порівняння двох продуктів</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTIrzNHDFTg/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Розпаковка — приклад</strong><span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="format-card reveal">
+    <div class="format-index">03</div>
+    <div class="format-content">
+      <div class="format-function">Автентичність і довіра</div>
+      <h3>Влоги</h3>
+      <p class="format-desc">Формат: каруселі або відео-влоги в рілс. Люди починають відчувати, що знають тебе — і це підвищує довіру через автентичність.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">Робочий день відеографа</div>
+        <div class="example-item">За лаштунками зйомки для бренду</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTvoYiOkQav/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Влог — приклад 1</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DRclr0TjC3u/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Влог — приклад 2</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DQhqx1-DZkK/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Влог — приклад 3</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="format-card reveal">
+    <div class="format-index">04</div>
+    <div class="format-content">
+      <div class="format-function">Охоплення через тренд</div>
+      <h3>Упаковані кейси під тренд</h3>
+      <p class="format-desc">Алгоритм Instagram і TikTok активно просуває відео з трендовими звуками, які тільки починають вірусити. Знаходиш такий звук і адаптуєш під свій контент.</p>
+      <div class="format-examples">
+        <h4>Алгоритм</h4>
+        <div class="example-item">Знайди трендовий аудіо в розділі Reels або у TikTok</div>
+        <div class="example-item">Склади нарізку своїх кращих робіт під цей звук</div>
+        <div class="example-item">Додай текст, який пояснює твій стиль або нішу</div>
+      </div>
+      <div class="lore-tip">💡 Лайфхак: слідкуй за звуками з 10–50к відео — вони ще не перегоріли, але алгоритм їх активно показує</div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DQjcWL3jGty/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Кейс під тренд — приклад</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="format-card reveal">
+    <div class="format-index">05</div>
+    <div class="format-content">
+      <div class="format-function">Демонстрація цінності</div>
+      <h3>До / після ваших зйомок</h3>
+      <p class="format-desc">Формат, який показує результат роботи. Може бути як «зйомка → результат» або «звичайне життя → камера». Наочно демонструє твою цінність — і саме це змушує потенційних клієнтів писати.</p>
+      <div class="format-examples">
+        <h4>Варіанти</h4>
+        <div class="example-item">Бекстейдж фотосесії vs готові фото</div>
+        <div class="example-item">«Звичайний» вигляд людини vs як ви побачили людину в об'єктиві</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DS2FwGODIrU/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>До/Після — приклад 1</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DPeFqOXDA3K/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>До/Після — приклад 2</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DMlHYaptncF/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>До/Після — приклад 3</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="format-card reveal">
+    <div class="format-index">06</div>
+    <div class="format-content">
+      <div class="format-function">Насмотреність і рівень</div>
+      <h3>Горизонтальні відео</h3>
+      <p class="format-desc">Тренд, який почався у 2025 і буде набирати обертів весь наступний рік. Instagram та TikTok поступово повертаються до горизонтального формату — особливо для кінематографічного контенту.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">Знімай на широкий кут — подорожі, локації, простори</div>
+        <div class="example-item">Кінематографічна нарізка з твоїх зйомок у горизонталі</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DSNcr0vjFWl/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Горизонтальне — приклад</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="format-card reveal">
+    <div class="format-index">07</div>
+    <div class="format-content">
+      <div class="format-function">Образ художника</div>
+      <h3>Творчі «вау»-відео</h3>
+      <p class="format-desc">Відео, яке викликає ефект «вау», яке захочеться переглянути кілька разів. Формує образ художника, а не просто людини з камерою — і це те, за що клієнти готові платити більше.</p>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTfZZtCkkH8/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Творче відео — приклад 1</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DOBg13sjPyN/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Творче відео — приклад 2</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="format-card reveal">
+    <div class="format-index">08</div>
+    <div class="format-content">
+      <div class="format-function">Охоплення через збереження</div>
+      <h3>Експертні підбірки</h3>
+      <p class="format-desc">Такі відео часто зберігають, і за рахунок збережень вони набирають перегляди. Тут працюватимуть і розмовні підбірки, і пости-каруселі.</p>
+      <div class="format-examples">
+        <h4>Приклади</h4>
+        <div class="example-item">«5 локацій у [місто] для портретної зйомки» — з адресами</div>
+        <div class="example-item">«Що взяти на зимову фотосесію на вулиці» — чекліст</div>
+        <div class="example-item">«3 налаштування камери, які я використовую завжди»</div>
+        <div class="example-item">Каруселі з порадами теж чудово заходять</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DQZWsbPDKVJ/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Підбірка — відео приклад</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/p/DTgHlbdkrVl/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Підбірка — карусель приклад</strong><span class="video-platform">Instagram Post</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="format-card reveal">
+    <div class="format-index">09</div>
+    <div class="format-content">
+      <div class="format-function">Вірусне зближення</div>
+      <h3>Гумористичні відео</h3>
+      <p class="format-desc">Чесний гумор про зйомки та про вашу діяльність. Гумор і зближує з аудиторією, і просуває, бо на нього часто реагують та пересилають друзям. Викликає «це я!» — і тебе починають рекомендувати.</p>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTamB2qk2yF/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Гумор — приклад 1</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/CpdIXgDKFO7/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Гумор — приклад 2</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="format-card reveal">
+    <div class="format-index">10</div>
+    <div class="format-content">
+      <div class="format-function">Охоплення + емоційний зв'язок</div>
+      <h3>Трендова музика + провокаційні фрази</h3>
+      <p class="format-desc">Трендова музика + нарізка + провокаційні або мотиваційні фрази. Важливо, щоб підпис був не банальним і на «широку» тему, щоб багатьом людям він відгукнувся.</p>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTOloBiCI2W/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Трендова музика — приклад 1</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DTM7QwfAYXY/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Трендова музика — приклад 2</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DTqFGXuknFE/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Трендова музика — приклад 3</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://vt.tiktok.com/ZSa6n6bSV/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>TikTok — приклад 1</strong><span class="video-platform">TikTok</span></div></div>
+      </a>
+      <a href="https://vt.tiktok.com/ZSa6njWW5/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>TikTok — приклад 2</strong><span class="video-platform">TikTok</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="format-card reveal">
+    <div class="format-index">11</div>
+    <div class="format-content">
+      <div class="format-function">Емпатія і близькість</div>
+      <h3>Відверті особисті пости-каруселі</h3>
+      <p class="format-desc">Ваша особиста історія, переживання та цілі, до яких йдете. Будь-які історії, які викличуть емпатію до вас.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">Ваша особиста історія приходу у фотографію</div>
+        <div class="example-item">Переживання та цілі, до яких ідете</div>
+        <div class="example-item">Будь-які історії, що викличуть емпатію</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/p/DRwzoXZjM1D/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Особистий пост — приклад 1</strong><span class="video-platform">Instagram Post</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/p/DTszXHTCnhA/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Особистий пост — приклад 2</strong><span class="video-platform">Instagram Post</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="format-card reveal">
+    <div class="format-index">12</div>
+    <div class="format-content">
+      <div class="format-function">Автентичність без фільтрів</div>
+      <h3>Неідеальність / Real Life</h3>
+      <p class="format-desc">Показуй себе живою людиною. Не ідеальні кадри, а справжній момент — саме це чіпляє аудиторію і будує справжній зв'язок. Люди приходять до людей, а не до ідеальних картинок.</p>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTU-jvADfz0/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>Real Life — приклад</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="format-card reveal">
+    <div class="format-index">13</div>
+    <div class="format-content">
+      <div class="format-function">Дистанція зникає</div>
+      <h3>GRWM — Get Ready With Me</h3>
+      <p class="format-desc">Формат, який і далі набирає перегляди у 2026. Знімай процес підготовки до зйомки: що береш, як одягаєшся, як налаштовуєш себе. Це і автентично, і практично — дивляться всі: і клієнти, і колеги. Знижує дистанцію між тобою і підписниками — тебе починають сприймати як «свою».</p>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTfNyWbjR79/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>GRWM — приклад 1</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+      <a href="https://www.instagram.com/reel/DTgDXmNjgiq/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner"><div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><div class="video-label"><strong>GRWM — приклад 2</strong><span class="video-platform">Instagram Reels</span></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="format-card reveal">
+    <div class="format-index">14</div>
+    <div class="format-content">
+      <div class="format-function">Експертність і авторитет</div>
+      <h3>Розбори робіт</h3>
+      <p class="format-desc">Показуй свою насмотреність і аналітичне мислення — розбирай чужі або свої зйомки: що вийшло добре, що можна покращити, чому певні рішення працюють. Такий контент позиціонує тебе як фахівця, якому є що сказати, а не просто як людину з камерою. Аудиторія навчається і починає асоціювати тебе з якісним результатом.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">Розбір своєї старої зйомки vs нової — що змінилось</div>
+        <div class="example-item">Аналіз кадру: чому саме такий світло/кут/локація</div>
+        <div class="example-item">«3 помилки у зйомці, які я бачу щодня»</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DH_aHngqnkk/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Розбір робіт — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="format-card reveal">
+    <div class="format-index">15</div>
+    <div class="format-content">
+      <div class="format-function">Корисність і збереження</div>
+      <h3>Лайфхаки у зйомці відео</h3>
+      <p class="format-desc">Практичні поради, які глядач може застосувати одразу — ось що активно зберігають і пересилають. Формат ідеально підходить для коротких рілс: один лайфхак = одне відео. Це будує образ людини, яка знає своє ремесло зсередини та ділиться цим знанням щедро.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">«Як зняти красиве відео на телефон без штатива»</div>
+        <div class="example-item">«Лайфхак зі світлом, який я використовую на кожній зйомці»</div>
+        <div class="example-item">«Як досягти кінематографічної картинки за 30 секунд»</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DUdEkZwjGax/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Лайфхаки у зйомці — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="format-card reveal">
+    <div class="format-index">16</div>
+    <div class="format-content">
+      <div class="format-function">Прозорість і довіра</div>
+      <h3>Бекстейджі роботи</h3>
+      <p class="format-desc">Покажи те, що залишається за кадром — підготовку, технічні моменти, помилки, які довелось виправляти. Люди обожнюють бачити «кухню» процесу: це знімає відчуття недосяжності і одночасно демонструє твій професіоналізм. Бекстейдж — це доказ того, що за красивим результатом стоїть реальна праця.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">Як виглядав майданчик до і після налаштування</div>
+        <div class="example-item">Момент коли щось пішло не так — і як вирішила</div>
+        <div class="example-item">Що реально відбувається між кадрами на зйомці</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DCC5nsgoa1V/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Бекстейдж роботи — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="format-card reveal">
+    <div class="format-index">17</div>
+    <div class="format-content">
+      <div class="format-function">Ідентичність і стиль життя</div>
+      <h3>Your Routine</h3>
+      <p class="format-desc">Ранковий ритуал, підготовка до зйомки, звички що допомагають тобі бути в ресурсі — цей формат продає не послугу, а образ. Люди купують у тих, чий спосіб життя їх надихає. Рутина робить тебе не просто фотографом, а людиною з характером і цінностями — і це магніт для правильних клієнтів.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">Ранок перед зйомкою: від кави до камери</div>
+        <div class="example-item">Моя рутина коли немає натхнення — що рятує</div>
+        <div class="example-item">5 речей які я роблю щодня як відеограф</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DRKTAHnDLiv/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Your Routine — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="format-card reveal">
+    <div class="format-index">18</div>
+    <div class="format-content">
+      <div class="format-function">Навчання і цінність</div>
+      <h3>Туторіали</h3>
+      <p class="format-desc">Покрокові інструкції — один з найефективніших форматів для залучення нової аудиторії і демонстрації глибини твоїх знань. Туторіали зберігають, пересилають і повертаються до них знову. Чим конкретніший і практичніший — тим краще. Навчаючи інших, ти автоматично стаєш авторитетом у своїй ніші.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">«Як зняти рілс для Instagram з нуля — покроково»</div>
+        <div class="example-item">«Як я монтую відео за 15 хвилин»</div>
+        <div class="example-item">«Налаштування камери для ідеального скін-тону»</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DWWTDwKCFGO/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Туторіал — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="format-card reveal">
+    <div class="format-index">19</div>
+    <div class="format-content">
+      <div class="format-function">Мотивація і спільнота</div>
+      <h3>Трансляція шляху до цілі</h3>
+      <p class="format-desc">Показуй не тільки результат, а й процес руху до своїх цілей — незавершені проєкти, страхи, маленькі перемоги. Люди хочуть спостерігати за чиїмось шляхом у реальному часі — це набагато цікавіше, ніж дивитись на вже досягнутий успіх. Цей формат збирає найвідданішу аудиторію, яка «росте» разом з тобою.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">«Моя ціль на цей місяць — і як я до неї йду»</div>
+        <div class="example-item">Чесно про те, що поки не виходить і чому не здаюсь</div>
+        <div class="example-item">«30 днів до [ціль] — день 1»</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DTBBLQhDG8n/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Шлях до цілі — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 20 -->
+  <div class="format-card reveal">
+    <div class="format-index">20</div>
+    <div class="format-content">
+      <div class="format-function">Глибокий особистий зв'язок</div>
+      <h3>Відверті особисті відео</h3>
+      <p class="format-desc">Найсміливіший і найпотужніший формат. Говори про те, про що інші мовчать — страхи, кризи, моменти коли хотілось все кинути, внутрішні конфлікти. Саме така відвертість викликає найглибший резонанс і перетворює звичайних глядачів на відданих прихильників. Люди відчувають: «вона така ж як я» — і це найцінніший зв'язок.</p>
+      <div class="format-examples">
+        <h4>Ідеї</h4>
+        <div class="example-item">«Момент коли я хотіла все кинути — і що зупинило»</div>
+        <div class="example-item">Чесно про гроші, страхи і невпевненість у собі</div>
+        <div class="example-item">«Що я думаю о 3 ночі перед важливою зйомкою»</div>
+      </div>
+    </div>
+    <div class="video-side">
+      <a href="https://www.instagram.com/reel/DR3kh81D69D/" target="_blank" class="video-thumb">
+        <div class="video-thumb-inner">
+          <div class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="video-label"><strong>Відверте особисте відео — приклад</strong>Відкрити в Instagram<span class="video-platform">Instagram Reels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div><!-- /formats-grid -->
+
+<!-- ─── QUOTE ─── -->
+<div class="quote-block reveal">
+  <p>«Адаптуйте ці формати під себе, не копіюйте сліпо. Важливо не лише знати формати, а й реально їх робити. Якщо ви ще не пробували хоча б половину — значить є куди рости»</p>
+  <cite>— Ліза, відеограф та фотограф</cite>
+</div>
+
+<!-- ─── CASE STUDY ─── -->
+<section class="case-study reveal">
+  <div>
+    <div class="case-label">Реальний кейс з практики</div>
+    <h2 class="case-title">«Вчора через відео<br>історія шляху — прийшло<br>5 клієнтів. Я в шоці»</h2>
+    <p class="case-text" style="margin-top:20px;">Учасниця навчання у Лізи зняла одне просте розмовне відео — без складного монтажу, без великої аудиторії. Просто чесно розповіла свою історію в камеру. Наступного дня написала в особисті: 5 нових клієнтів самі прийшли до неї.</p>
+    <p class="case-text" style="margin-top:12px;">Це не виняток. Це система — і саме вона описана в цьому гайді.</p>
+  </div>
+  <div class="stat-block">
+    <span class="stat-number">5</span>
+    <span class="stat-label">клієнтів після одного відео · наступного дня</span>
+    <p class="stat-desc" style="font-style:italic; color:var(--crimson);">«Вчора через відео історія шляху — прийшло 5 клієнтів. Я в шоці»</p>
+    <p class="stat-desc" style="margin-top:12px;">Переслано від учасниці навчання Лізи</p>
+    <a href="https://www.instagram.com/" target="_blank" style="display:inline-flex; align-items:center; gap:10px; margin-top:28px; background:var(--crimson); color:#fff; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:500; letter-spacing:3px; text-transform:uppercase; padding:16px 28px; text-decoration:none; transition:background 0.3s;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg>
+      Переглянути профіль →
+    </a>
+  </div>
+</section>
+
+<!-- ─── CASE CTA ─── -->
+<div class="case-cta reveal">
+  <div class="case-cta-inner">
+    <div class="case-cta-left">
+      <div class="case-cta-eyebrow">Це може бути твоя історія</div>
+      <h2 class="case-cta-title">Ти теж можеш отримати<br>перших клієнтів з контенту —<br><em>вже цього місяця</em></h2>
+    </div>
+    <div class="case-cta-right">
+      <p class="case-cta-text">Не потрібна велика аудиторія. Не потрібен дорогий монтаж. Потрібна система — і ти вже тримаєш її в руках.</p>
+      <a href="https://forms.gle/TH8VekHhNU5DRRcr8" target="_blank" class="case-cta-btn">Хочу так само →</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider-full"></div>
+
+<!-- ─── MONTHLY PLAN ─── -->
+<section class="plan-section">
+  <div class="plan-inner reveal">
+    <div class="plan-header">
+      <div class="section-label">Стартовий план</div>
+      <h2>ПЕРШИЙ<br>МІСЯЦЬ<br><em>покроково</em></h2>
+    </div>
+    <div class="weeks-grid">
+      <div class="week-card" data-week="1">
+        <div class="week-title">Тиждень 1</div>
+        <div class="week-subtitle">Познайомити з собою</div>
+        <ul class="week-tasks">
+          <li>Розмовне відео: чому ти стала фотографом</li>
+          <li>Особиста карусель зі своєю історією</li>
+          <li>Один момент «закулісся» — бекстейдж або день</li>
+        </ul>
+      </div>
+      <div class="week-card" data-week="2">
+        <div class="week-title">Тиждень 2</div>
+        <div class="week-subtitle">Показати рівень роботи</div>
+        <ul class="week-tasks">
+          <li>До / після однієї зйомки</li>
+          <li>Нарізка кращих робіт під трендовий звук</li>
+          <li>GRWM на зйомку або розпаковка спорядження</li>
+        </ul>
+      </div>
+      <div class="week-card" data-week="3">
+        <div class="week-title">Тиждень 3</div>
+        <div class="week-subtitle">Бути корисною</div>
+        <ul class="week-tasks">
+          <li>Підбірка: 5 локацій / налаштувань / ідей</li>
+          <li>Відповідь на питання, яке тобі часто ставлять</li>
+          <li>Чесне гумористичне відео з фотографського життя</li>
+        </ul>
+      </div>
+      <div class="week-card" data-week="4">
+        <div class="week-title">Тиждень 4</div>
+        <div class="week-subtitle">Залучити клієнтів</div>
+        <ul class="week-tasks">
+          <li>Творче або «вау»-відео зі своїх кращих робіт</li>
+          <li>Мотиваційний пост або відео про свої цінності</li>
+          <li>Перший анонс — чесно і без тиску</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA — CONSULTATION ─── -->
+<section class="final-cta" id="consultation">
+  <div class="final-cta-inner">
+    <div class="final-cta-eyebrow">Безкоштовна консультація</div>
+    <h2 class="final-cta-title">Готова зробити<br>перший крок?<em>Поговімо особисто</em></h2>
+    <p class="final-cta-body">Моя команда проведе безкоштовну консультацію — ми розберемо твій блог, твою нішу і разом побудуємо план контенту, який реально приносить клієнтів. Без води, без шаблонів — тільки конкретика під тебе.</p>
+    <div class="final-cta-perks">
+      <div class="perk">
+        <div class="perk-icon">✦</div>
+        <div class="perk-text">Розбір твого поточного блогу і контенту</div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">✦</div>
+        <div class="perk-text">Персональний план на перший місяць</div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">✦</div>
+        <div class="perk-text">Відповіді на всі твої запитання про контент</div>
+      </div>
+    </div>
+    <a href="https://forms.gle/TH8VekHhNU5DRRcr8" target="_blank" class="final-cta-btn">Записатись на консультацію →</a>
+    <p class="final-cta-note">Безкоштовно · Без зобов'язань · 30 хвилин що змінять твій підхід до контенту</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo">Ліза</div>
+    <div class="meta">Відеограф · Фотограф · 2026</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
